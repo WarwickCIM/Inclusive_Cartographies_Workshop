@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Timothy Monteath">
+<meta name="author" content="Carlos Cámara-Menoyo">
+<meta name="dcterms.date" content="2026-09-10">
+
+<title>Creating Inclusive Cartographies with OpenStreetMap</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-7fb9bbbe1bfe09c75bd4037f2fb0b0a3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#welcome" id="toc-welcome" class="nav-link active" data-scroll-target="#welcome">Welcome!</a></li>
+  <li><a href="#overview-of-the-workshop" id="toc-overview-of-the-workshop" class="nav-link" data-scroll-target="#overview-of-the-workshop">Overview of the Workshop</a></li>
+  <li><a href="#introducing-qgis" id="toc-introducing-qgis" class="nav-link" data-scroll-target="#introducing-qgis">Introducing QGIS</a></li>
+  <li><a href="#plugins" id="toc-plugins" class="nav-link" data-scroll-target="#plugins">Plugins</a></li>
+  <li><a href="#basemaps" id="toc-basemaps" class="nav-link" data-scroll-target="#basemaps">Basemaps</a></li>
+  <li><a href="#osm-features-and-layers" id="toc-osm-features-and-layers" class="nav-link" data-scroll-target="#osm-features-and-layers">OSM Features and Layers</a></li>
+  <li><a href="#querying-osm-data" id="toc-querying-osm-data" class="nav-link" data-scroll-target="#querying-osm-data">Querying OSM data</a></li>
+  <li><a href="#routes-and-ways" id="toc-routes-and-ways" class="nav-link" data-scroll-target="#routes-and-ways">Routes and Ways</a></li>
+  <li><a href="#raster-and-vector-maps" id="toc-raster-and-vector-maps" class="nav-link" data-scroll-target="#raster-and-vector-maps">Raster and Vector Maps</a></li>
+  <li><a href="#useful-keys-and-values" id="toc-useful-keys-and-values" class="nav-link" data-scroll-target="#useful-keys-and-values">Useful keys and values</a></li>
+  <li><a href="#finding-osm-data" id="toc-finding-osm-data" class="nav-link" data-scroll-target="#finding-osm-data">Finding OSM Data</a>
+  <ul class="collapse">
+  <li><a href="#wiki" id="toc-wiki" class="nav-link" data-scroll-target="#wiki">Wiki</a></li>
+  <li><a href="#tag-info" id="toc-tag-info" class="nav-link" data-scroll-target="#tag-info">Tag info</a></li>
+  <li><a href="#maputnik" id="toc-maputnik" class="nav-link" data-scroll-target="#maputnik">Maputnik</a></li>
+  </ul></li>
+  <li><a href="#saving-and-exporting" id="toc-saving-and-exporting" class="nav-link" data-scroll-target="#saving-and-exporting">Saving and Exporting</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/WarwickCIM/Inclusive_Cartographies_Workshop/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/WarwickCIM/Inclusive_Cartographies_Workshop/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Creating Inclusive Cartographies with OpenStreetMap</h1>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Authors</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Timothy Monteath <a href="https://orcid.org/0000-0003-2481-9785" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            <a href="http://warwick.ac.uk/cim">
+            University of Warwick
+            </a>
+          </p>
+      </div>
+    <div class="quarto-title-meta-contents">
+    <p class="author">Carlos Cámara-Menoyo <a href="https://orcid.org/0000-0002-9378-0549" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            <a href="http://warwick.ac.uk/cim">
+            University of Warwick
+            </a>
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">September 10, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="welcome" class="level1">
+<h1>Welcome!</h1>
+<p>Thank you for taking part in our workshop! Before we being there are a few house keeping items. Your participation is entirely voluntary, and we are deeply grateful for your invaluable help, you are free to leave at any time, ask us questions or change mind about taking part in our research. <strong><a href="https://warwick.ac.uk/fac/cross_fac/cim/research/digital-good-neutrality-osm/inclusive-cartographies-workshop/#participant-information-leaflet">Please read the Participant Information Leaflet</a></strong>, where you will find key information about who we are, what we do, what we’d like to ask you and what your rights are so you can make an informed decision.</p>
+</section>
+<section id="overview-of-the-workshop" class="level1">
+<h1>Overview of the Workshop</h1>
+<p>This is a rough outline of what we will be covering in this workshop and the timings we will try and stick to!</p>
+<ul>
+<li>12:00 - 12:20: Welcome, context and briefs</li>
+<li>12:20 - 12:35: Maps and inequalities (Mirela Reljan-Delaney)</li>
+<li>12:35 - 13:25: Tools: OpenStreetMap and QGIS</li>
+<li>13:25 - 14:50: Lunch</li>
+<li>14:50 - 15:05: Group Formation</li>
+<li>15:05 - 16:25: Producing a cartographic style</li>
+<li>16:25 - 17:00: Discussion and evaluation.</li>
+</ul>
+</section>
+<section id="introducing-qgis" class="level1">
+<h1>Introducing QGIS</h1>
+<p><img src="media/Images/QGIS.png" class="img-fluid"></p>
+<p>QGIS is software for making maps and working with spatial data. It is free and open source software that is actively maintained and developed by the QGIS Foundation and is part of the <a href="https://www.osgeo.org/projects/osgeo4w/">OSGeo Foundation</a> and is avalable for all operating systems. You can accomplish almost any GIS (Geographic Information Systems) or mapping task you can think off. Indeed, QGIS has an incredible range of functionality and complexity built in, which we will only be scratching the surface of today.</p>
+<p>If you haven’t download QGIS already, you can get it here: <a href="https://qgis.org/download/">Download</a></p>
+<p>When you open up QGIS you it will look something like this:</p>
+<p><img src="media/Images/QGIS_browser.png" class="img-fluid"></p>
+<p>There are 5 main UX elements:</p>
+<ul>
+<li><ol type="1">
+<li><strong>Data Browser</strong> - Contains file directory, bookmarks, and a list of pre-defined data sources.</li>
+</ol></li>
+<li><ol start="2" type="1">
+<li><strong>Layers</strong> - When adding data, of any sort, it will create a layer. Layers are ordered, like in graphic editors like Photoshop or Inkscape.</li>
+</ol></li>
+<li><ol start="3" type="1">
+<li><strong>Map render</strong> - Our data will display here and can be interacted with.</li>
+</ol></li>
+<li><ol start="4" type="1">
+<li><strong>Toolbar</strong> - The number of icons in QGIS can be overwhelming! For today we are only going to use a small selection of these buttons.</li>
+</ol></li>
+<li><ol start="5" type="1">
+<li><strong>Menu Bar</strong> - A huge wealth of tools and options are also hidden in QGIS’s menu’s.</li>
+</ol></li>
+</ul>
+<p>Because of all the many, many, tools and options in QGIS written textbook style descriptions can be hard to follow. To get us making maps quickly for this workshop, we are going to be combing a live demonstration with short video’s and how-to’s on this page covering the same information. What we are covering today is only <em>one way</em> to accomplish these tasks. There are many other ways in which we could be making these maps, importing and working with data in QGIS, and the focus of today is to get mapping <em>quickly</em> rather than the most efficient, comprehensive or detailed way to produce such maps.</p>
+<p>The toolbar has lots of icons but for today’s purpose we are only going to be using a small subset of them:</p>
+<p><img src="media/Images/Toolbar.png" class="img-fluid"></p>
+<ul>
+<li><ol type="1">
+<li><strong>Navigation Buttons</strong> - buttons to control panning and zooming.</li>
+</ol></li>
+<li><ol start="2" type="1">
+<li><strong>QuickOSM Plugin Button</strong> - which we will be installing in the section below.</li>
+</ol></li>
+<li><ol start="3" type="1">
+<li><strong>OSMInfo Button</strong> - also to be installed.</li>
+</ol></li>
+</ul>
+</section>
+<section id="plugins" class="level1">
+<h1>Plugins</h1>
+<p>While QGIS, by default, has lots of tools and features, what it can do is also vastly expanded (or made easier) through plugins. Installing plugins is easy and can be done through the <strong>Plugins &gt; Manage &amp; Install Plugins</strong> option in the <em>menu bar</em> as shown in this video.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="Plugins"><source src="media/Videos/Plugins.mp4"></video></div>
+<p>For today’s workshop we are going to be relying on:</p>
+<ul>
+<li><p><a href="https://plugins.qgis.org/plugins/HCMGIS/">HCMGIS</a> - adds a number of utilities for adding in basemaps (especially vector basemaps), downloading open data as well as other spatial processing tools.</p></li>
+<li><p><a href="https://plugins.qgis.org/plugins/osminfo/">OSMInfo</a> - Extracts feature infomation from OSM for anything under a point you select.</p></li>
+<li><p><a href="https://plugins.qgis.org/plugins/QuickOSM/">QuickOSM</a> - A plugin for downloading OSM data from the <a href="https://overpass-turbo.eu/">Overpass API</a> directly within QGIS.</p></li>
+</ul>
+<p>They should all be available to install from the QGIS plugin repository from within QGIS.</p>
+</section>
+<section id="basemaps" class="level1">
+<h1>Basemaps</h1>
+<p>The easiest way to get mapping quickly in QGIS is to simply load in a raster map, much the same way you would open up a web map in your browser. By default, QGIS includes OSM as one of the options for this. It can be found within the <strong>Data Browser Panel &gt; XYZ Tiles &gt; OpenStreetMap</strong>.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="OSM Basemap"><source src="media/Videos/OSM_Basemap.mp4"></video></div>
+<p>Double clicking on this item will load in the default OSM map as its own layer. You can zoom in and out, seeing the same tiles you would at <a href="https://www.openstreetmap.org/">https://www.openstreetmap.org/</a>.</p>
+<p>This is the quickest way to orient yourself with QGIS and move to a location you are interested in mapping. If I were teaching a course on QGIS, this is probably something I would save for a few weeks in. Instead I would probably start with shapefiles, csv data and choropleth maps, which are a good way to learn the basics of GIS data. But, for today we are OSM focused and this is the fastest way of starting orientating yourself and importing OSM data.</p>
+</section>
+<section id="osm-features-and-layers" class="level1">
+<h1>OSM Features and Layers</h1>
+<p>With the OSM baselayer loaded lets navigate to an area that we want to try and map.</p>
+<p>For the purpose of this workshop you probably want to find a small/medium sized area depending on how built up it is. For my demonstrations, I have picked the <em>University of Warwick</em>. The balance here is that an area that is <strong>too big </strong> will mean that the API request we make later might time out, or computer dependent, that to many data points and layers may start to make things lag. <strong>Too small</strong>, however, and there might not be enough features for us to make a map with.</p>
+<p>To query the size of areas and quickly pull out the polygon of the area we can use the <strong>OSMInfo Tool</strong>.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="OSMInfo"><source src="media/Videos/OSMInfo_Areas.mp4"></video></div>
+<p>By clicking on an area of the map, OSMInfo passes the long/lat of that location to the <em>Overpass</em> API and extracts all OSM features under or nearby to that point. The details of which are then loaded into a sidebar which can then be explored in more depth.</p>
+<p>To load in our area of interest - in this case the <em>University of Warwick</em> - we can look at the <strong>Is inside</strong> tab, then <strong>left click &gt; Save feature in new temporary layer</strong>. This will add the feature as a polygon, but note that it <em>will not be saved</em> to your computer or QGIS save file unless you save it as a specific file. We will do this at the end of the workshop, so that you can share your work. But if you are worried about losing layers, or your crashes before this, temporary layers can be saved to file by left clicking on the temporary layer and going <strong>Export &gt; Save Feature as…</strong>.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video4" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="Polygons"><source src="media/Videos/Polygons.mp4"></video></div>
+<p>With a layer of our data now imported into QGIS, we can start to adjust how we want this feature to be represented. To open up these options we need to select the layer <strong>left click &gt; Properties</strong>. This will open up a new window with a large range of options for how the layer is styled. We want the <strong>Symbology</strong> option.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/Images/Layer_properties.png" class="quarto-figure quarto-figure-center figure-img" height="300"></p>
+</figure>
+</div>
+<p>Most of the styling we will want to work with today will be under this tab. As a neat shortcut we an use the <strong>Inverted Polygon</strong> option which will fill the <em>whole map</em> outside of our selected area with this color. This both makes it easeir to focus on the area we are choosing to map today and makes our final output look neater and more focused when we disable to default OSM layer.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video5" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="Inverted Polygons"><source src="media/Videos/Inverted_Polygons.mp4"></video></div>
+</section>
+<section id="querying-osm-data" class="level1">
+<h1>Querying OSM data</h1>
+<p>Using the OSMInfo tool we can also pull a larger range of data, by using the tool to look up <strong>Key/Value</strong> pairs which are the basis of all all OSM data. As an easy example I am going to look up <em>sculptures at the University of Warwick</em>. In the video, I click on a point where I know a sculpture is located called <a href="https://pbs.twimg.com/media/Fr1pvXyXoAUIXvo.jpg"><em>Day of Judgment - Cat 1</em></a>. From the info this returns I can see that key/value pair we need is of <strong>tourism:artwork</strong>.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video6" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="OSMInfo Points"><source src="media/Videos/OSMInfo_Points.mp4"></video></div>
+<p>This information can then be entered into the QuickOSM plugin under the <em>Quick query</em> tab. We specify the ‘Key’ as ‘tourism’ and the ’ ‘Value’ as artwork, then we set ‘In’ area as University of Warwick, if we do not delimit the area in some way the API query will fail. Once everything is set, click on <strong>Run Query</strong> for the data to be pulled from Overpass.</p>
+<p>The style of the loaded points can then be customized. The menu to do this is the same as for polygons, by selecting our layer and <strong>left click &gt; Properties</strong>. The symbology options for how this is rendered, however, will be slightly different. We can pick simple shape markers and customize their color, size and shape.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video7" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="Points"><source src="media/Videos/Points.mp4"></video></div>
+<p>We can also use custom icons to depecit our points. By default their are QGIS icons that we can select from, or we can use our own SVG’s.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video8" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="Symbols"><source src="media/Videos/Symbols.mp4"></video></div>
+<p>There are lots of Open Source icon sets that we can draw on for our cartography - ranging from <a href="https://healthicons.org/">Health Icons</a> to <a href="https://ikonate.com/">‘Modern’</a> styles.</p>
+</section>
+<section id="routes-and-ways" class="level1">
+<h1>Routes and Ways</h1>
+<p>OSMInfo can also be used to find out information of routes and ways. Depending on what we are querying this may return lines, points or polygons. Following the University of Warwick example, I am going to request all bus routes in and out of the University. Clicking on a bus stand with OSMInfo returns all the routes that use this stop. From this we can also see that the key/value pair is <strong>route:bus</strong>, which we can then query from overpass using QuickOSM.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video9" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="Routes and Ways"><source src="media/Videos/Routes_and_Ways.mp4"></video></div>
+<p>On thing to be aware of is that when querying data types like this overpass will return all matching data of the key/value pair that intersects with our area of interest. In this case we have route and stop information for the extend of all bus routes that pass through or stop at the University of Warwick. Beware that depending on the type of object you are looking at this could be a significant amount of data.</p>
+</section>
+<section id="raster-and-vector-maps" class="level1">
+<h1>Raster and Vector Maps</h1>
+<p>So far we have been adding features on-top of the OSM basemap, to either start creating our own map from scratch or to add extra layers that build on what OSM already does. Until recently editing the OSM basemap would have been an onerous task. The OSM basemap we loaded using the XYZ tiles in QGIS are Raster tiles, which means that what we see as the ‘map’ is actually lots of pre-rendered images that our browser or other software stitches together. If we wanted to tweak or add one element to these tiles we would need to render them all again. Recently, in 2024 OSM began hosting vector tilesets in which the ‘map’ data is not rendered but passed as vector data which is ‘drawn’ client side. If we zoom in on the map in great detail we can see how the difference between the two in action:</p>
+<div id="fig-raster-vector" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-raster-vector-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-raster-vector" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-raster" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-raster-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="media/Images/raster.png" class="img-fluid figure-img" data-ref-parent="fig-raster-vector">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-raster-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) OSM in Raster
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-raster-vector" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-vector" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-vector-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="media/Images/vector.png" class="img-fluid figure-img" data-ref-parent="fig-raster-vector">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-vector-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) OSM in Vector
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-raster-vector-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.1
+</figcaption>
+</figure>
+</div>
+<p>For our purposes this also means that we can start to customize the actual OSM basemap itself.</p>
+<p>To do this we first need to load in the same data from a vector source. The easiest way to do this is by using the <a href="https://plugins.qgis.org/plugins/HCMGIS/">HCMGIS</a> plugin. (Other plugins also have this functionality, and vector maps can also be added by url but this is by far the easiest way for now).</p>
+<p>From the HCMGIS menu bar we can select <strong>HCMGIS &gt; Basemaps &gt; Vector Tiles &gt; ESRI OSM Standard</strong> for a comparable map.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video10" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="Vector Maps"><source src="media/Videos/Vector_Maps.mp4"></video></div>
+<p>Selecting the <strong>Layer &gt; Properties</strong> vector layers like this can be edited directly within QGIS. The symbology options for vector sets looks different again, but functions much the same if we think of each label as its own layer that can be styled in the same way as any other layer.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video11" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="Custom Vector Maps"><source src="media/Videos/Custom_Vector_Maps.mp4"></video></div>
+<p>What this also reveals is the huge range of symbology and styling rules needed for a modern web map - with different settings needed for different zoom levels. Trying to customize everything here would weeks of work! I would suggest, in the interests of speed, cutting what you don’t want, such as labels or specific symbol types (which can be searched for) and adding in what you want through seperate layers.</p>
+</section>
+<section id="useful-keys-and-values" class="level1">
+<h1>Useful keys and values</h1>
+<p>To get started here are are few sets of keys and values that you might find useful.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Description</th>
+<th>key</th>
+<th>value</th>
+<th>notes/OSM wiki</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Amenities</td>
+<td><code>amenity</code></td>
+<td></td>
+<td>See&nbsp;<a href="https://wiki.openstreetmap.org/wiki/Key:amenity">https://wiki.openstreetmap.org/wiki/Key:amenity</a> for a list of possible values</td>
+</tr>
+<tr class="even">
+<td>Bench</td>
+<td><code>amenity</code></td>
+<td><code>bench</code></td>
+<td><a href="https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dbench" class="uri">https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dbench</a></td>
+</tr>
+<tr class="odd">
+<td>Bicycle parking</td>
+<td><code>bicycle_parking</code></td>
+<td></td>
+<td>See <a href="https://wiki.openstreetmap.org/wiki/Key:bicycle_parking" class="uri">https://wiki.openstreetmap.org/wiki/Key:bicycle_parking</a></td>
+</tr>
+<tr class="even">
+<td>Bike shops/repairs</td>
+<td><code>shop</code></td>
+<td><code>bycicle</code></td>
+<td>See <a href="https://wiki.openstreetmap.org/wiki/Tag:shop%3Dbicycle" class="uri">https://wiki.openstreetmap.org/wiki/Tag:shop%3Dbicycle</a></td>
+</tr>
+<tr class="odd">
+<td>Buildings</td>
+<td><code>building</code></td>
+<td></td>
+<td>See <a href="https://wiki.openstreetmap.org/wiki/Key:building" class="uri">https://wiki.openstreetmap.org/wiki/Key:building</a>&nbsp;for a list of possible values</td>
+</tr>
+<tr class="even">
+<td>Bus stop</td>
+<td><code>highway</code></td>
+<td><code>bus_stop</code></td>
+<td>See <a href="https://wiki.openstreetmap.org/wiki/Tag:highway%3Dbus_stop" class="uri">https://wiki.openstreetmap.org/wiki/Tag:highway%3Dbus_stop</a></td>
+</tr>
+<tr class="odd">
+<td>Cycle lane</td>
+<td><code>cycleway</code></td>
+<td></td>
+<td>See <a href="https://wiki.openstreetmap.org/wiki/Key:cycleway" class="uri">https://wiki.openstreetmap.org/wiki/Key:cycleway</a></td>
+</tr>
+<tr class="even">
+<td>Charity</td>
+<td><code>office</code></td>
+<td><code>charity</code></td>
+<td>See: <a href="https://wiki.openstreetmap.org/wiki/Tag:office=charity" class="uri">https://wiki.openstreetmap.org/wiki/Tag:office=charity</a></td>
+</tr>
+<tr class="odd">
+<td>Drinking water</td>
+<td><code>amenity</code></td>
+<td><code>drinking_water</code></td>
+<td><a href="https://wiki.openstreetmap.org/wiki/Tag:amenity%3Ddrinking_water" class="uri">https://wiki.openstreetmap.org/wiki/Tag:amenity%3Ddrinking_water</a></td>
+</tr>
+<tr class="even">
+<td>Foraging</td>
+<td><code>foraging</code></td>
+<td></td>
+<td>See&nbsp;<a href="https://wiki.openstreetmap.org/wiki/Key:foraging">https://wiki.openstreetmap.org/wiki/Key:foraging</a></td>
+</tr>
+<tr class="odd">
+<td>Free entry to places</td>
+<td><code>fee</code></td>
+<td><code>no</code></td>
+<td>See <a href="https://wiki.openstreetmap.org/wiki/Key:fee" class="uri">https://wiki.openstreetmap.org/wiki/Key:fee</a></td>
+</tr>
+<tr class="even">
+<td>Green spaces</td>
+<td></td>
+<td></td>
+<td>There are different keys to define green spaces according to their type. Refer to <a href="https://wiki.openstreetmap.org/wiki/Green_space" class="uri">https://wiki.openstreetmap.org/wiki/Green_space</a>&nbsp;for a list.</td>
+</tr>
+<tr class="odd">
+<td>Groceries</td>
+<td><code>shop</code></td>
+<td><code>convenience``butcher``department store</code>&nbsp;<code>deli</code>&nbsp;<code>supermarket</code>…</td>
+<td>See <a href="https://wiki.openstreetmap.org/wiki/Key:shop" class="uri">https://wiki.openstreetmap.org/wiki/Key:shop</a>&nbsp;for a list of possible values</td>
+</tr>
+<tr class="even">
+<td>Healthcare</td>
+<td></td>
+<td></td>
+<td>see <a href="https://wiki.openstreetmap.org/wiki/Healthcare" class="uri">https://wiki.openstreetmap.org/wiki/Healthcare</a></td>
+</tr>
+<tr class="odd">
+<td>LGTBIQ+</td>
+<td><code>lgbtq</code></td>
+<td></td>
+<td>The <code>lgbtq=*</code> tag indicates the level of LGBTQ+-friendliness (lesbian, gay, bi/bisexual, trans/transgender, queer etc.) of a feature. REfer to&nbsp; https://wiki.openstreetmap.org/wiki/Key:lgbtq&nbsp;for a list of variations.</td>
+</tr>
+<tr class="even">
+<td>Museums</td>
+<td><code>tourism</code></td>
+<td><code>museum</code></td>
+<td>See <a href="https://wiki.openstreetmap.org/wiki/Tag:tourism%3Dmuseum" class="uri">https://wiki.openstreetmap.org/wiki/Tag:tourism%3Dmuseum</a></td>
+</tr>
+<tr class="odd">
+<td>Parkrun</td>
+<td><code>network</code></td>
+<td><code>parkrun</code></td>
+<td>See https://www.openstreetmap.org/relation/12457099 for an example or https://overpass-turbo.eu/s/2ecx for a query</td>
+</tr>
+<tr class="even">
+<td>Playground</td>
+<td><code>leisure</code></td>
+<td><code>playground</code>&nbsp;<code>park</code></td>
+<td>See <a href="https://wiki.openstreetmap.org/wiki/Tag:leisure%3Dplayground" class="uri">https://wiki.openstreetmap.org/wiki/Tag:leisure%3Dplayground</a></td>
+</tr>
+<tr class="odd">
+<td>Roads, paths, cycleways…</td>
+<td><code>highway</code></td>
+<td></td>
+<td>See <a href="https://wiki.openstreetmap.org/wiki/Highways" class="uri">https://wiki.openstreetmap.org/wiki/Highways</a>&nbsp;for detailed explanation and list of potential values.</td>
+</tr>
+<tr class="even">
+<td>School</td>
+<td><code>amenity</code></td>
+<td><code>school</code>&nbsp;<code>kindergarten</code>&nbsp;<code>college</code>&nbsp;<code>university</code></td>
+<td>See <a href="https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dschool" class="uri">https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dschool</a>&nbsp;and a list of possible education establishments <a href="https://wiki.openstreetmap.org/wiki/Education_features" class="uri">https://wiki.openstreetmap.org/wiki/Education_features</a></td>
+</tr>
+<tr class="odd">
+<td>Shelter</td>
+<td><code>amenity</code></td>
+<td><code>shelter</code></td>
+<td><a href="https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dshelter" class="uri">https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dshelter</a></td>
+</tr>
+<tr class="even">
+<td>Street lamp</td>
+<td><code>highway</code></td>
+<td><code>street_lamp</code></td>
+<td>This is used for street lamps with a known position (points):&nbsp;<a href="https://wiki.openstreetmap.org/wiki/Tag:highway%3Dstreet_lamp">https://wiki.openstreetmap.org/wiki/Tag:highway%3Dstreet_lamp</a></td>
+</tr>
+<tr class="odd">
+<td>Street lighting</td>
+<td><code>lit</code></td>
+<td></td>
+<td>This is to describe if a feature (a street, park…) is lit or not, or if it’s lit on a certain period of time: <a href="https://wiki.openstreetmap.org/wiki/Key:lit" class="uri">https://wiki.openstreetmap.org/wiki/Key:lit</a></td>
+</tr>
+<tr class="even">
+<td>Toilets</td>
+<td><code>amenity</code></td>
+<td><code>toilets</code></td>
+<td>See <a href="https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dtoilets" class="uri">https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dtoilets</a>&nbsp;for more info (i.e.&nbsp;about accessibility, access…)</td>
+</tr>
+<tr class="odd">
+<td>Timetables / Opening hours</td>
+<td><code>opening_hours</code></td>
+<td></td>
+<td><a href="https://wiki.openstreetmap.org/wiki/Key:opening_hours" class="uri">https://wiki.openstreetmap.org/wiki/Key:opening_hours</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="finding-osm-data" class="level1">
+<h1>Finding OSM Data</h1>
+<p>OSMInfo can be a great way to start finding data based off locations you already know, but there are many other ways of finding data of interest.</p>
+<section id="wiki" class="level2">
+<h2 class="anchored" data-anchor-id="wiki">Wiki</h2>
+<p>The OpenStreetMap wiki has a wealth of information, and like Wikipedia itself, you can find out a lot simply by browsing and following links.</p>
+<p><a href="https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dpost_box"><img src="media/Images/wiki.png" class="img-fluid"></a></p>
+</section>
+<section id="tag-info" class="level2">
+<h2 class="anchored" data-anchor-id="tag-info">Tag info</h2>
+<p>Is a site that visualizes the popularity of keys and values. It can be particular useful for exploring the relation between tags and information that you might not think to look for!</p>
+<p><a href="https://taginfo.openstreetmap.org/"><img src="media/Images/taginfo.png" class="img-fluid"></a></p>
+</section>
+<section id="maputnik" class="level2">
+<h2 class="anchored" data-anchor-id="maputnik">Maputnik</h2>
+<p>Maputnik is an Open Source tool for customizing vector maps from your web browser. One feature it has, of a data source explorer can also be useful for exploring what data is available for locations that you know. While this feature still only renders <em>some</em> of the data in the OSM database it can be another useful way to explore data.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video12" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="Maputnik"><source src="media/Videos/Maputnik.mp4"></video></div>
+<p>In early iterations of our workshops we tried to create cartographic maps using Maputnik - but we found that it was often limited. If you are interested in the slides - or if you haven’t been able to install QGIS today - you can look at them here:</p>
+<p><a href="./media/Workshop_Maputnik.pdf">Maputnik Slides</a></p>
+</section>
+</section>
+<section id="saving-and-exporting" class="level1">
+<h1>Saving and Exporting</h1>
+<p>To export both the styles and data we can use the geopackage format. This format isn’t listed under any of the normal save options in QGIS which treats QGIS save files and data separately. Which means if you only send QGIS Project file it will point to the file paths for your local computer.</p>
+<p>To save as a geopackage we can find the command we need in the <strong>Processing Toolbox</strong> where many of the more complex formatting and processing options are hidden. Geopackages can be found by going through the menu bar <strong>Processing &gt; Database &gt; Package Layers</strong>.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video13" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="Geopackage"><source src="media/Videos/Geopackage.mp4"></video></div>
+<p>However, this <strong>DOES NOT INCLUDE VECTOR LAYERS</strong> to export a vector layer you need to select the layer <strong>Export &gt; Save as Layer Definition Layer … </strong>.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video14" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title="Saving Vectors"><source src="media/Videos/Vector_save.mp4"></video></div>
+<p>We would also really appreciate it if you could send us a screenshot of what you have made in QGIS so that we can double check that what we load up later matches what you have made!</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://warwick.ac.uk/cim">
+<p><img src="./media/CIM_logo_white.png" class="img-fluid" width="300"></p>
+</a>
+  </li>  
+</ul>
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/WarwickCIM/Inclusive_Cartographies_Workshop/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/WarwickCIM/Inclusive_Cartographies_Workshop/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/WarwickCIM/">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://fediscience.org/%40cimethods">
+      <i class="bi bi-mastodon" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://bsky.app/profile/cimethods.bsky.social">
+      <i class="bi bi-bluesky" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
+<script>videojs(video_shortcode_videojs_video4);</script>
+<script>videojs(video_shortcode_videojs_video5);</script>
+<script>videojs(video_shortcode_videojs_video6);</script>
+<script>videojs(video_shortcode_videojs_video7);</script>
+<script>videojs(video_shortcode_videojs_video8);</script>
+<script>videojs(video_shortcode_videojs_video9);</script>
+<script>videojs(video_shortcode_videojs_video10);</script>
+<script>videojs(video_shortcode_videojs_video11);</script>
+<script>videojs(video_shortcode_videojs_video12);</script>
+<script>videojs(video_shortcode_videojs_video13);</script>
+<script>videojs(video_shortcode_videojs_video14);</script>
+
+
+
+
+</body></html>

@@ -1,0 +1,42 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Creating Inclusive Cartographies with OpenStreetMap",
+    "section": "",
+    "text": "Welcome!\nThank you for taking part in our workshop! Before we being there are a few house keeping items. Your participation is entirely voluntary, and we are deeply grateful for your invaluable help, you are free to leave at any time, ask us questions or change mind about taking part in our research. Please read the Participant Information Leaflet, where you will find key information about who we are, what we do, what we’d like to ask you and what your rights are so you can make an informed decision.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Creating Inclusive Cartographies with OpenStreetMap</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#wiki",
+    "href": "index.html#wiki",
+    "title": "Creating Inclusive Cartographies with OpenStreetMap",
+    "section": "Wiki",
+    "text": "Wiki\nThe OpenStreetMap wiki has a wealth of information, and like Wikipedia itself, you can find out a lot simply by browsing and following links.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Creating Inclusive Cartographies with OpenStreetMap</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#tag-info",
+    "href": "index.html#tag-info",
+    "title": "Creating Inclusive Cartographies with OpenStreetMap",
+    "section": "Tag info",
+    "text": "Tag info\nIs a site that visualizes the popularity of keys and values. It can be particular useful for exploring the relation between tags and information that you might not think to look for!",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Creating Inclusive Cartographies with OpenStreetMap</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#maputnik",
+    "href": "index.html#maputnik",
+    "title": "Creating Inclusive Cartographies with OpenStreetMap",
+    "section": "Maputnik",
+    "text": "Maputnik\nMaputnik is an Open Source tool for customizing vector maps from your web browser. One feature it has, of a data source explorer can also be useful for exploring what data is available for locations that you know. While this feature still only renders some of the data in the OSM database it can be another useful way to explore data.\n\nIn early iterations of our workshops we tried to create cartographic maps using Maputnik - but we found that it was often limited. If you are interested in the slides - or if you haven’t been able to install QGIS today - you can look at them here:\nMaputnik Slides",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Creating Inclusive Cartographies with OpenStreetMap</span>"
+    ]
+  }
+]
